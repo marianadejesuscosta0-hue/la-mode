@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Modê — Cosméticos & Cabelos</title>
+  <meta name="description" content="La Modê — Cosméticos de qualidade: Rhenuks, NH, Soul, Rofer e muito mais. Loja online com checkout via WhatsApp." />
+  <style>
+    /* ========== Paleta: tons de terra + rosê ========== */
+    :root{
+      --bg:#faf6f4;
+      --card:#fff6f3;
+      --accent:#a66a54; /* terra escuro */
+      --accent-2:#c78b78; /* rosê */
+      --muted:#6b5b55;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 18px rgba(102,73,64,0.12);
+      --radius:14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg),#fff); color:var(--muted); margin:0; padding:24px; }
+    .wrap{max-width:var(--maxw); margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px;border-radius:16px;background:linear-gradient(90deg,var(--card),#fff);box-shadow:var(--shadow);backdrop-filter:blur(6px);}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px}
+    .brand h1{margin:0;font-size:18px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a.cta{background:var(--accent);color:#fff}
+
+    /* Banner */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;margin:22px 0;align-items:center}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.6),var(--glass));padding:28px;border-radius:18px;box-shadow:var(--shadow)}
+    .hero h2{margin:0;font-size:28px;color:var(--accent)}
+    .hero p{margin:12px 0 18px;color:#5b4b46}
+    .shop-btn{background:var(--accent-2);color:#fff;padding:12px 18px;border-radius:12px;border:none;cursor:pointer}
+    .hero-side{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+    .hero-side img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Produtos */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 8px 22px rgba(102,73,64,0.06);display:flex;flex-direction:column}
+    .thumb{height:180px;border-radius:12px;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{padding:10px 4px;flex:1;display:flex;flex-direction:column}
+    .meta h3{margin:0;font-size:16px;color:#3f2f2b}
+    .brand-tag{font-size:12px;color:#8a6d60;margin-top:6px}
+    .price{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+    .price .val{font-weight:700;color:var(--accent)}
+    .btn{padding:8px 12px;border-radius:10px;border:none;cursor:pointer}
+    .btn.add{background:var(--accent);color:#fff}
+    .btn.view{background:transparent;color:var(--muted);border:1px solid rgba(101,82,74,0.08)}
+
+    /* Carrinho (floating) */
+    .cart-float{position:fixed;right:22px;bottom:22px;background:linear-gradient(180deg,var(--card),#fff);padding:12px;border-radius:14px;box-shadow:0 10px 30px rgba(102,73,64,0.14);display:flex;flex-direction:column;gap:10px;width:320px;max-height:70vh;overflow:auto}
+    .cart-float h4{margin:0;font-size:16px;color:var(--accent)}
+    .item{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #eee}
+    .item img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+    .qty{display:flex;gap:6px;align-items:center}
+    .small{font-size:13px;color:#7b6a63}
+    .checkout{display:flex;gap:8px}
+    .checkout .whatsapp{flex:1;padding:10px;border-radius:12px;border:none;background:linear-gradient(90deg,#25D366,#128C7E);color:#fff;cursor:pointer}
+    .checkout .clear{padding:10px;border-radius:12px;border:1px solid #e6d7d2;background:transparent;cursor:pointer}
+
+    /* Footer */
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:linear-gradient(90deg,#fff,#fff6f3);text-align:center;color:#7b6a63}
+
+    /* Responsivo */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .cart-float{width:92%;left:4%;right:4%;}
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Nota: para ativar o WhatsApp substitua o número em app.js na variável "WHATSAPP_NUMBER" -->
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">LM</div>
+        <div>
+          <h1>La Modê</h1>
+          <p>Cosméticos premium • Tons de terra & rosê</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato" class="cta">Contato / Pedido</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <h2>Beleza com requinte — naturais e sofisticados</h2>
+        <p>Shampoos, máscaras e finalizadores Rhenuks, NH, Soul, Rofer e linhas corporais escolhidas para cuidar da pele com carinho e elegância.</p>
+        <button class="shop-btn" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Comprar agora</button>
+      </div>
+      <div class="hero-side">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="banner">
+      </div>
+    </section>
+
+    <section id="produtos">
+      <h2 style="color:var(--accent)">Produtos em destaque</h2>
+      <div class="grid" id="productGrid">
+        <!-- Produtos serão injetados pelo JS -->
+      </div>
+    </section>
+
+    <section id="sobre" style="margin-top:18px">
+      <div style="background:linear-gradient(180deg,rgba(255,250,249,0.7),#fff);padding:18px;border-radius:12px;box-shadow:var(--shadow)">
+        <h3>Sobre a La Modê</h3>
+        <p>La Modê nasceu do desejo de oferecer linhas de cuidados pessoais que unem tecnologia, ingredientes suaves e embalagens que valorizam seu espaço. Trabalhamos com marcas consagradas como Rhenuks, NH, Soul e Rofer — selecionadas para diferentes tipos de cabelo e pele.</p>
+      </div>
+    </section>
+
+    <section id="contato" style="margin-top:18px">
+      <h3>Contato & Pedido</h3>
+      <p>Prefere comprar pelo WhatsApp? Use o carrinho e clique em "Finalizar no WhatsApp". Também atendemos por e‑mail e direct.</p>
+      <p class="small">Horário de atendimento: Seg‑Sex 09:00‑18:00</p>
+    </section>
+
+    <footer>
+      <small>La Modê — © <span id="year"></span>. Desenvolvido para você — Mariana.</small>
+    </footer>
+  </div>
+
+  <!-- Carrinho flutuante -->
+  <div class="cart-float" id="cart" aria-live="polite">
+    <h4>Carrinho</h4>
+    <div id="cartItems"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px">
+      <strong>Total:</strong>
+      <strong id="cartTotal">R$ 0,00</strong>
+    </div>
+    <div class="checkout">
+      <button class="whatsapp" id="checkoutBtn">Finalizar no WhatsApp</button>
+      <button class="clear" id="clearBtn">Limpar</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- CONFIGURAÇÕES ---------
+    const WHATSAPP_NUMBER = '55SEUNUMEROCOMDDD'; // Substitua: ex '5511999999999' (BR sem +)
+    const SHOP_NAME = 'La Modê';
+
+    // ---------- PRODUTOS (edite como quiser) ----------
+    const products = [
+      {id:1,name:'Shampoo Rhenuks Reconstrutor 300ml',brand:'Rhenuks',price:49.90,img:'https://images.unsplash.com/photo-1587385781399-9d6b25b9cbe0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Reparação intensa para fios danificados.'},
+      {id:2,name:'Máscara NH Nutrificação 500g',brand:'NH',price:79.90,img:'https://images.unsplash.com/photo-1584362917165-9d9f8d3a2b6c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Hidratação profunda e brilho.'},
+      {id:3,name:'Finalizador Soul Serum 120ml',brand:'Soul',price:39.90,img:'https://images.unsplash.com/photo-1536305030018-7cf3eea8d9b3?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Proteção térmica e maciez.'},
+      {id:4,name:'Creme Corporal Rofer 250ml',brand:'Rofer',price:59.90,img:'https://images.unsplash.com/photo-1512446733611-9099a758e6d6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Nutrição e perfume suave.'},
+      {id:5,name:'Kit Miniaturas (Shampoo + Condicionador)',brand:'La Modê',price:29.90,img:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Ótimo para experimentar as linhas.'},
+      {id:6,name:'Óleo Capilar Antiqueda 60ml',brand:'Soul',price:44.50,img:'https://images.unsplash.com/photo-1580281657527-8e3d289b6f6f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Fortalece e reduz quebra.'}
+    ];
+
+    // ---------- Funções de utilidade ----------
+    function formatBRL(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+
+    // ---------- Render produtos ----------
+    const grid = document.getElementById('productGrid');
+    products.forEach(p=>{
+      const el = document.createElement('div'); el.className='card';
+      el.innerHTML = `
+        <div class="thumb"><img src="${p.img}" alt="${p.name}"></div>
+        <div class="meta">
+          <h3>${p.name}</h3>
+          <div class="brand-tag">Marca: ${p.brand}</div>
+          <div class="small">${p.desc}</div>
+          <div class="price">
+            <div class="val">${formatBRL(p.price)}</div>
+            <div>
+              <button class="btn view" onclick="openDetails(${p.id})">Detalhes</button>
+              <button class="btn add" onclick="addToCart(${p.id})">+ Carrinho</button>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+
+    // ---------- Carrinho (localStorage) ----------
+    let cart = JSON.parse(localStorage.getItem('lm_cart')||'{}');
+    function saveCart(){localStorage.setItem('lm_cart',JSON.stringify(cart)); renderCart();}
+
+    function addToCart(id){
+      cart[id] = (cart[id]||0)+1; saveCart(); flash('Adicionado ao carrinho');
+    }
+
+    function removeFromCart(id){delete cart[id]; saveCart();}
+    function changeQty(id,delta){cart[id]=Math.max(0,(cart[id]||0)+delta); if(cart[id]===0)delete cart[id]; saveCart();}
+    function clearCart(){cart={}; saveCart();}
+
+    function renderCart(){
+      const container = document.getElementById('cartItems'); container.innerHTML='';
+      const ids = Object.keys(cart); if(ids.length===0){container.innerHTML='<p class="small">Seu carrinho está vazio.</p>'; document.getElementById('cartTotal').innerText = formatBRL(0); return}
+      let total=0;
+      ids.forEach(id=>{
+        const p = products.find(x=>x.id==id);
+        const qty = cart[id];
+        const line = document.createElement('div'); line.className='item';
+        total += p.price * qty;
+        line.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <div style="flex:1">
+            <div style="font-weight:600">${p.name}</div>
+            <div class="small">${formatBRL(p.price)} x ${qty} = ${formatBRL(p.price*qty)}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end">
+            <div class="qty">
+              <button onclick="changeQty(${p.id},-1)" class="btn">-</button>
+              <div class="small" style="padding:6px 8px;border-radius:8px;background:#fff">${qty}</div>
+              <button onclick="changeQty(${p.id},1)" class="btn">+</button>
+            </div>
+            <button onclick="removeFromCart(${p.id})" class="btn" style="margin-top:6px;background:transparent;color:#b65f4a">Remover</button>
+          </div>
+        `;
+        container.appendChild(line);
+      });
+      document.getElementById('cartTotal').innerText = formatBRL(total);
+    }
+
+    // ---------- Checkout via WhatsApp ----------
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      const ids = Object.keys(cart);
+      if(ids.length===0){flash('Carrinho vazio'); return}
+      let total=0; let text = `Olá! Gostaria de fazer um pedido na ${SHOP_NAME}:\n`;
+      ids.forEach(id=>{
+        const p = products.find(x=>x.id==id); const qty = cart[id]; total += p.price*qty;
+        text += `- ${p.name} (x${qty}) = ${formatBRL(p.price*qty)}\n`;
+      });
+      text += `Total: ${formatBRL(total)}\n`;
+      text += `Nome: \nEndereço: \nPagamento: `;
+      const encoded = encodeURIComponent(text);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+      window.open(url,'_blank');
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', ()=>{if(confirm('Limpar o carrinho?')){clearCart();}});
+
+    // ---------- Detalhes do produto (simples) ----------
+    function openDetails(id){
+      const p = products.find(x=>x.id==id);
+      alert(`${p.name}\n\nMarca: ${p.brand}\nPreço: ${formatBRL(p.price)}\n\n${p.desc}`);
+    }
+
+    // ---------- Pequenas utilidades ----------
+    function flash(msg){
+      const el = document.createElement('div'); el.textContent = msg; el.style.position='fixed'; el.style.left='50%'; el.style.transform='translateX(-50%)'; el.style.bottom='90px'; el.style.background='var(--accent)'; el.style.color='#fff'; el.style.padding='10px 14px'; el.style.borderRadius='10px'; el.style.boxShadow='var(--shadow)'; document.body.appendChild(el);
+      setTimeout(()=>el.remove(),1800);
+    }
+
+    // Inicializa
+    document.getElementById('year').innerText = new Date().getFullYear(); renderCart();
+
+  </script>
+</body>
+</html>
